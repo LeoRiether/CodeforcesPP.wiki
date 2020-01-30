@@ -15,3 +15,9 @@ There are 3 main folders in `src/`: `helpers/`, `env/` and `ext/`:
 This project uses JSX to increase readability, but there's no React involved. `helpers/dom.js` provides the `element()` method to create DOM nodes, like `React.createElement` would. For example, `let a = <a href="javascript:alert(1);">Click Here</a>;` becomes, after transpiling, `let a = dom.element("a", {
   href: "javascript:alert(1);"
 }, "Click Here");`.
+
+# Possible "Why does this exist?" Questions
++ Why are you using `env.global`? What's this?
+    + The "global" variable when building for a userscript is `unsafeWindow` (`window` is not able to access `window.Codeforces` for... reasons), but the browser extension uses `window`. `env.global` will be one of these, accordingly.
++ What's a "Functional.js"?
+    + It's like [Ramda](https://ramdajs.com), but only a fraction of it and has some other functions I thought would be useful. You can read `helpers/Functional.js` as `misc/misc.js`, it won't make too much of a difference.
